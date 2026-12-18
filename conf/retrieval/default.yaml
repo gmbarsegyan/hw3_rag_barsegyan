@@ -1,0 +1,6 @@
+size: 600
+overlap: 100
+pool: 8
+top_k: 3
+memory_k: 3
+lexical_weight: 0.15

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+.models/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+results/
+.DS_Store
+
+# Локальные материалы разработки
+/PLAN.md
+/reports/REPORT_TEMPLATE.md

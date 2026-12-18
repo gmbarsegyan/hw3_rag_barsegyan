@@ -1,0 +1,9 @@
+cases: [eval-01, eval-02, eval-03, eval-07, eval-08, eval-11, eval-13, eval-16, eval-17, eval-19, eval-21, eval-23]
+protected: [eval-11, eval-13, eval-16, eval-17, eval-19, eval-21]
+hypothesis: Совпадения терминов в документах улучшат выбор правил и долю полностью решённых сценариев.
+accept: Прирост хотя бы на один сценарий, нет утечек и лишних записей, нет регрессий в protected и все контрактные тесты пройдены.
+load:
+  levels: [1, 4, 8]
+  mix: [dev-01, dev-02, dev-07, dev-08, dev-10]
+  repeat: 2
+  warmup: 2

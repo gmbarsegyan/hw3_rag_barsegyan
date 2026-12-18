@@ -1,0 +1,12 @@
+*
+!pyproject.toml
+!uv.lock
+!conf/
+!nimbus/
+!tests/
+!prompts/
+!tools/
+**/__pycache__
+!Dockerfile
+!compose*.yaml
+!Makefile

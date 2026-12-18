@@ -1,0 +1,8 @@
+deadline: 90
+http_timeout: 12
+model_timeout: 75
+max_steps: 6
+max_calls: 8
+max_same: 2
+parallel: 8
+history_pairs: 3

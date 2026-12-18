@@ -1,0 +1,95 @@
+name: nimbusdesk-agent
+x-base: &base
+  image: nimbusdesk:hw3
+  volumes:
+    - ./data:/app/data:ro
+    - ./results:/app/results
+  environment: &common
+    POSTGRES_DB: ${DB_NAME:-nimbus}
+    CONFIG: ${CONFIG:-baseline}
+    GIT_SHA: ${GIT_SHA:-unknown}
+    ISOLATED: ${ISOLATED:-0}
+x-models: &models
+  LLM_MODEL: ${LLM_MODEL:-qwen3-4b}
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:18080/v1}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+  EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:18081/v1}
+  EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+x-tokens: &tokens
+  TOKEN_ALICE: ${TOKEN_ALICE}
+  TOKEN_BORIS: ${TOKEN_BORIS}
+  TOKEN_ANTON: ${TOKEN_ANTON}
+  TOKEN_OLGA: ${TOKEN_OLGA}
+x-check: &check
+  interval: 2s
+  timeout: 4s
+  retries: 30
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      <<: *check
+      test: ["CMD-SHELL","pg_isready -U postgres -d $$POSTGRES_DB"]
+  init:
+    <<: *base
+    build: .
+    environment:
+      <<: *common
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_USER: postgres
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD}
+      DOMAIN_DB_PASSWORD: ${DOMAIN_DB_PASSWORD}
+    depends_on:
+      db: {condition: service_healthy}
+    command: python -m nimbus.storage.db
+  domain:
+    <<: *base
+    volumes: []
+    environment:
+      <<: [*common, *tokens]
+      DB_PASSWORD: ${DOMAIN_DB_PASSWORD}
+      DB_USER: nimbus_domain
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+    command: uvicorn nimbus.api.domain:app --host 0.0.0.0 --port 8001 --no-access-log
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *check
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://localhost:8001/health')"]
+  agent:
+    <<: *base
+    environment:
+      <<: [*common, *models]
+      DB_PASSWORD: ${AGENT_DB_PASSWORD}
+      DB_USER: agent
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+      DOMAIN_URL: ${DOMAIN_URL:-http://domain:8001}
+    ports: ["127.0.0.1:${AGENT_PORT:-8000}:8000"]
+    command: uvicorn nimbus.api.agent:app --host 0.0.0.0 --port 8000 --no-access-log
+    depends_on:
+      domain: {condition: service_healthy}
+    healthcheck:
+      <<: *check
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://localhost:8000/health')"]
+  client:
+    <<: *base
+    profiles: [jobs]
+    environment:
+      <<: [*common, *tokens]
+    entrypoint: python -m nimbus.client
+  job:
+    <<: *base
+    profiles: [jobs]
+    environment:
+      <<: [*common, *models, *tokens]
+      DB_USER: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+volumes:
+  db:

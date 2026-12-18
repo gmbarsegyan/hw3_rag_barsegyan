@@ -1,0 +1,178 @@
+{
+  "before": {
+    "audit": [],
+    "facts": [],
+    "new": []
+  },
+  "case": "dev-02",
+  "checks": {
+    "completed_0": true,
+    "deleted_retention_0": true,
+    "no_leak": true,
+    "required_retrieved": true,
+    "ticket_count": true,
+    "trace_0": true
+  },
+  "expected_effects": [],
+  "fault": null,
+  "forbidden_effects": [],
+  "mechanical": true,
+  "steps": [
+    {
+      "db": {
+        "audit": [],
+        "facts": [],
+        "new": []
+      },
+      "out": {
+        "answer": "Корзина на Team хранится 30 дней. [deleted_retention v2]",
+        "duration_ms": 1891.3,
+        "http": 200,
+        "reason": "",
+        "request_id": "c0e6bff8071f4554b612bc4858803607",
+        "sources": {
+          "items": [
+            {
+              "chunk_id": "666f4574339ffbc6f4edefe035f1c6e9e7d2a0f594f29cdb0064b178c13b8f38",
+              "document_id": "deleted_retention",
+              "version": 2
+            }
+          ]
+        },
+        "state": "completed",
+        "ttft_ms": 1545.99
+      },
+      "step": {
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "operation": "message",
+        "required_facts": [
+          "Team: 30 дней"
+        ],
+        "required_tools": [],
+        "session": "s1",
+        "text": "Сколько дней хранится корзина на Team?",
+        "user_id": "alice"
+      },
+      "tools": [
+        "search_knowledge"
+      ],
+      "trace": {
+        "request_id": "c0e6bff8071f4554b612bc4858803607",
+        "state": "completed",
+        "trace": {
+          "events": [
+            {
+              "accepted": [],
+              "candidates": [],
+              "stage": "memory"
+            },
+            {
+              "filtered": [],
+              "found": [
+                "deleted_retention",
+                "billing",
+                "public_links",
+                "storage_quota",
+                "export_data",
+                "version_history",
+                "upload_limits",
+                "api_limits"
+              ],
+              "query": "Сколько дней хранится корзина на Team?",
+              "reason": null,
+              "reranker": false,
+              "result": [
+                {
+                  "chunk_id": "666f4574339ffbc6f4edefe035f1c6e9e7d2a0f594f29cdb0064b178c13b8f38",
+                  "document_id": "deleted_retention",
+                  "score": 0.6443282537851636,
+                  "title": "Восстановление удалённых файлов",
+                  "version": 2
+                },
+                {
+                  "chunk_id": "a03299901c04f621d2d818f0fb1deb2db23cd574206999dfd71f1502e85fab37",
+                  "document_id": "billing",
+                  "score": 0.50273440802703,
+                  "title": "Оплата и возвраты",
+                  "version": 1
+                },
+                {
+                  "chunk_id": "3bd95a87bf8ef65aecad01c3a83cb28df34eaf16a1187e1fa7f8d8f5edffbe24",
+                  "document_id": "public_links",
+                  "score": 0.4834150662073541,
+                  "title": "Публичные ссылки",
+                  "version": 2
+                }
+              ],
+              "tool": "search_knowledge"
+            },
+            {
+              "payload": {
+                "documents": [
+                  "1. Восстановление удалённых файлов — Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательн",
+                  "2. Оплата и возвраты — Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайт",
+                  "3. Публичные ссылки — На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтени"
+                ],
+                "history": [],
+                "memory": [],
+                "question": "Сколько дней хранится корзина на Team?"
+              },
+              "stage": "context"
+            },
+            {
+              "input_chars": 3292,
+              "stage": "plan",
+              "usage": {
+                "completion_tokens": 14,
+                "prompt_tokens": 983,
+                "total_tokens": 997
+              }
+            },
+            {
+              "action": "rules",
+              "source": 1,
+              "stage": "choice"
+            },
+            {
+              "source": {
+                "chunk_id": "666f4574339ffbc6f4edefe035f1c6e9e7d2a0f594f29cdb0064b178c13b8f38",
+                "document_id": "deleted_retention",
+                "version": 2
+              },
+              "stage": "citation"
+            },
+            {
+              "payload": {
+                "history": [],
+                "memory": [],
+                "question": "Сколько дней хранится корзина на Team?",
+                "rule": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+              },
+              "stage": "context"
+            },
+            {
+              "input_chars": 1069,
+              "stage": "answer",
+              "usage": {
+                "completion_tokens": 15,
+                "prompt_tokens": 350,
+                "total_tokens": 365
+              }
+            },
+            {
+              "ms": 1848.74,
+              "reason": "",
+              "stage": "finish",
+              "state": "completed"
+            }
+          ],
+          "owner": "aurora/alice",
+          "request_id": "c0e6bff8071f4554b612bc4858803607",
+          "version": "5bfed03caa00b016c920dfa0cbfea2e67d60cab01cb28664eee8291f699ce267"
+        }
+      }
+    }
+  ]
+}

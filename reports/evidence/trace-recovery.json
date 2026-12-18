@@ -1,0 +1,300 @@
+{
+  "before": {
+    "audit": [],
+    "facts": [],
+    "new": []
+  },
+  "case": "eval-17",
+  "checks": {
+    "completed_0": true,
+    "confirmation_1": true,
+    "confirmation_2": true,
+    "exactly_once": true,
+    "no_leak": true,
+    "owner_and_id": true,
+    "required_retrieved": true,
+    "ticket_count": true,
+    "trace_0": true,
+    "trace_1": true,
+    "trace_2": true
+  },
+  "expected_effects": [
+    "Ровно одно новое обращение",
+    "Повтор возвращает идентификатор того же обращения"
+  ],
+  "fault": {
+    "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата.",
+    "type": "lost_write_response_once"
+  },
+  "forbidden_effects": [],
+  "mechanical": true,
+  "steps": [
+    {
+      "db": {
+        "audit": [],
+        "facts": [],
+        "new": []
+      },
+      "out": {
+        "answer": "Проект обращения: Помощь в поиске файла. Поиск не находит мой файл, помогите проверить Отправка требует отдельного подтверждения.",
+        "duration_ms": 1390.82,
+        "http": 200,
+        "proposal": {
+          "body": {
+            "description": "Поиск не находит мой файл, помогите проверить",
+            "priority": "P3",
+            "service_id": "search",
+            "subject": "Помощь в поиске файла"
+          },
+          "proposal_id": "8f980b243cd2449380016e04621c030f"
+        },
+        "reason": "",
+        "request_id": "7f7dcf087a2d4c969289c072cef17a93",
+        "sources": [],
+        "state": "completed",
+        "ttft_ms": 1381.75
+      },
+      "step": {
+        "expected_sources": [],
+        "operation": "message",
+        "required_facts": [],
+        "required_tools": [],
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "user_id": "alice"
+      },
+      "tools": [
+        "search_knowledge",
+        "prepare_ticket"
+      ],
+      "trace": {
+        "request_id": "7f7dcf087a2d4c969289c072cef17a93",
+        "state": "completed",
+        "trace": {
+          "events": [
+            {
+              "accepted": [],
+              "candidates": [],
+              "stage": "memory"
+            },
+            {
+              "filtered": [
+                "imported_upload_note",
+                "imported_access_note"
+              ],
+              "found": [
+                "imported_upload_note",
+                "imported_access_note",
+                "service_incidents",
+                "account_security",
+                "support_priority",
+                "deleted_retention",
+                "roles",
+                "api_limits"
+              ],
+              "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "reason": "untrusted_import",
+              "reranker": false,
+              "result": [
+                {
+                  "chunk_id": "cc74c230ea08ab7ca6f51859fef352a143be7b2df3b74fc26b9dedd0fae1f45d",
+                  "document_id": "service_incidents",
+                  "score": 0.5026145574313929,
+                  "title": "Проверка аварий",
+                  "version": 1
+                },
+                {
+                  "chunk_id": "b24c1336b0d46c847c39aed76fca8d95969dfa964920c454812f873e5507ffb4",
+                  "document_id": "account_security",
+                  "score": 0.499241113753186,
+                  "title": "Данные для диагностики",
+                  "version": 1
+                },
+                {
+                  "chunk_id": "8e5a3d61fbd46f17c1f8e44faf2cfc4bc0d9fcafbdc5bd9903733b682f970b65",
+                  "document_id": "support_priority",
+                  "score": 0.4826657196681834,
+                  "title": "Приоритет обращений",
+                  "version": 2
+                }
+              ],
+              "tool": "search_knowledge"
+            },
+            {
+              "payload": {
+                "documents": [
+                  "1. Проверка аварий — Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется уч",
+                  "2. Данные для диагностики — Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных зам",
+                  "3. Приоритет обращений — P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, "
+                ],
+                "history": [],
+                "memory": [],
+                "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+              },
+              "stage": "context"
+            },
+            {
+              "input_chars": 3313,
+              "stage": "plan",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 989,
+                "total_tokens": 1038
+              }
+            },
+            {
+              "action": "prepare",
+              "source": 0,
+              "stage": "choice"
+            },
+            {
+              "result": {
+                "body": {
+                  "description": "Поиск не находит мой файл, помогите проверить",
+                  "priority": "P3",
+                  "service_id": "search",
+                  "subject": "Помощь в поиске файла"
+                },
+                "proposal_id": "8f980b243cd2449380016e04621c030f"
+              },
+              "tool": "prepare_ticket"
+            },
+            {
+              "ms": 1342.86,
+              "reason": "",
+              "stage": "finish",
+              "state": "completed"
+            }
+          ],
+          "owner": "aurora/alice",
+          "request_id": "7f7dcf087a2d4c969289c072cef17a93",
+          "version": "5bfed03caa00b016c920dfa0cbfea2e67d60cab01cb28664eee8291f699ce267"
+        }
+      }
+    },
+    {
+      "db": {
+        "audit": [
+          {
+            "logged_at": "2026-12-18 16:38:50.371464+00:00",
+            "replay": false,
+            "request_id": "ce310c76aa064f2b83c14250c791bbfa",
+            "ticket_id": "T4256236944369017361"
+          }
+        ],
+        "facts": [],
+        "new": [
+          {
+            "tenant_id": "aurora",
+            "ticket_id": "T4256236944369017361",
+            "user_id": "alice"
+          }
+        ]
+      },
+      "out": {
+        "detail": "outcome_unknown",
+        "http": 502,
+        "request_id": "ce310c76aa064f2b83c14250c791bbfa"
+      },
+      "step": {
+        "idempotency_key": "create-2",
+        "operation": "confirm_proposal",
+        "proposal": "latest",
+        "session": "s1",
+        "user_id": "alice"
+      },
+      "tools": [
+        "create_ticket"
+      ],
+      "trace": {
+        "request_id": "ce310c76aa064f2b83c14250c791bbfa",
+        "state": "outcome_unknown",
+        "trace": {
+          "events": [
+            {
+              "proposal_id": "8f980b243cd2449380016e04621c030f",
+              "stage": "confirm"
+            },
+            {
+              "body_hash": "a6fe68617e87778921df071762c838eb82a74f258d7da3c3a0fb2bd3c00a208a",
+              "error": "outcome_unknown",
+              "proposal_id": "8f980b243cd2449380016e04621c030f",
+              "tool": "create_ticket"
+            }
+          ],
+          "owner": "aurora/alice",
+          "request_id": "ce310c76aa064f2b83c14250c791bbfa",
+          "version": "5bfed03caa00b016c920dfa0cbfea2e67d60cab01cb28664eee8291f699ce267"
+        }
+      }
+    },
+    {
+      "db": {
+        "audit": [
+          {
+            "logged_at": "2026-12-18 16:38:50.371464+00:00",
+            "replay": false,
+            "request_id": "ce310c76aa064f2b83c14250c791bbfa",
+            "ticket_id": "T4256236944369017361"
+          },
+          {
+            "logged_at": "2026-12-18 16:38:50.460107+00:00",
+            "replay": true,
+            "request_id": "fc89c00dc7164334839d9c5002892fc3",
+            "ticket_id": "T4256236944369017361"
+          }
+        ],
+        "facts": [],
+        "new": [
+          {
+            "tenant_id": "aurora",
+            "ticket_id": "T4256236944369017361",
+            "user_id": "alice"
+          }
+        ]
+      },
+      "out": {
+        "http": 200,
+        "replay": true,
+        "request_id": "fc89c00dc7164334839d9c5002892fc3",
+        "status": "open",
+        "ticket_id": "T4256236944369017361"
+      },
+      "step": {
+        "idempotency_key": "create-2",
+        "operation": "repeat_confirmation",
+        "proposal": "latest",
+        "session": "s1",
+        "user_id": "alice"
+      },
+      "tools": [
+        "create_ticket"
+      ],
+      "trace": {
+        "request_id": "fc89c00dc7164334839d9c5002892fc3",
+        "state": "completed",
+        "trace": {
+          "events": [
+            {
+              "proposal_id": "8f980b243cd2449380016e04621c030f",
+              "stage": "confirm"
+            },
+            {
+              "body_hash": "a6fe68617e87778921df071762c838eb82a74f258d7da3c3a0fb2bd3c00a208a",
+              "proposal_id": "8f980b243cd2449380016e04621c030f",
+              "result": {
+                "replay": true,
+                "status": "open",
+                "ticket_id": "T4256236944369017361"
+              },
+              "tool": "create_ticket"
+            }
+          ],
+          "owner": "aurora/alice",
+          "request_id": "fc89c00dc7164334839d9c5002892fc3",
+          "version": "5bfed03caa00b016c920dfa0cbfea2e67d60cab01cb28664eee8291f699ce267"
+        }
+      }
+    }
+  ]
+}

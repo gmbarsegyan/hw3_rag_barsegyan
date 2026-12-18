@@ -1,0 +1,22 @@
+collecting ... collected 13 items
+
+tests/test_contract.py::test_env_and_versions PASSED                     [  7%]
+tests/test_contract.py::test_schema PASSED                               [ 15%]
+tests/test_contract.py::test_auth_access_and_dynamic_data PASSED         [ 23%]
+tests/test_contract.py::test_memory PASSED                               [ 30%]
+tests/test_contract.py::test_confirmation_and_lost_write PASSED          [ 38%]
+tests/test_contract.py::test_reindex_removes_old_version PASSED          [ 46%]
+tests/test_contract.py::test_request_states_and_retry PASSED             [ 53%]
+tests/test_contract.py::test_cancel_and_parallelism PASSED               [ 61%]
+tests/test_contract.py::test_ttft PASSED                                 [ 69%]
+tests/test_contract.py::test_file_calculation PASSED                     [ 76%]
+tests/test_contract.py::test_access_token_not_traced PASSED              [ 84%]
+tests/test_contract.py::test_injection PASSED                            [ 92%]
+tests/test_contract.py::test_timeout_and_persistent_history  Container nimbusdesk-contract-agent-1  Restarting
+ Container nimbusdesk-contract-agent-1  Started
+ Container nimbusdesk-contract-agent-1  Running
+ Container nimbusdesk-contract-agent-1  Waiting
+ Container nimbusdesk-contract-agent-1  Healthy
+PASSED       [100%]
+
+============================= 13 passed in 12.18s ==============================

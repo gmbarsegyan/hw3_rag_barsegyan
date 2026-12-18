@@ -1,0 +1,10 @@
+docker compose run --rm --no-deps job python -m nimbus.seed
+State and public index ready
+docker compose run --rm --no-deps job python -m nimbus.health smoke
+http://agent:8000/health {'documents': 19, 'distance': 0.0}
+http://domain:8001/health {'users': 4}
+LLM 200
+EMBEDDING 200
+{"items":[{"chunk_id":"5f696f365fbb67b301b392c3ba732d7133c953636dc68088dce5f01bae01af79","document_id":"upload_limits","version":2}]}
+Team, файл 1300 МиБ, максимум 1024 МиБ. Файл превышает лимит, загрузить нельзя. [upload_limits v2]
+ a2d72021f08a4b1fab3797b703f2ed75 completed 

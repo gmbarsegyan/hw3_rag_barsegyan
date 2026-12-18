@@ -1,0 +1,7 @@
+chat: qwen3-4b
+embedding: bge-m3
+context: 4096
+output: 512
+temperature: 0.0
+planner: prompts/plan.txt
+answer: prompts/answer.txt

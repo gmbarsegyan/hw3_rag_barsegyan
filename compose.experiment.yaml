@@ -1,0 +1,16 @@
+services:
+  job:
+    profiles: !reset []
+    command: sleep infinity
+    user: "0"
+    depends_on:
+      agent: {condition: service_healthy}
+  proxy:
+    image: nimbusdesk:hw3
+    command: python -m tests.proxy
+    depends_on:
+      domain: {condition: service_healthy}
+  fake:
+    image: nimbusdesk:hw3
+    profiles: [offline]
+    command: uvicorn tests.fake:app --host 0.0.0.0 --port 8080
